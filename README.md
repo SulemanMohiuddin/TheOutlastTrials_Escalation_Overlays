@@ -2,14 +2,14 @@
 
 <img src="assets/banners/hero.svg" width="100%" alt="Murkoff Corporation — Escalation Overlays for The Outlast Trials"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=20&duration=2600&pause=900&color=D23B30&center=true&vCenter=true&width=720&lines=Hello%2C+Reagent.+%F0%9F%A9%B8;Seven+monitoring+terminals+await+you.;Pick+one.+Double-click.+Go+live.;Murkoff+is+always+watching...+%F0%9F%91%81%EF%B8%8F" alt="Hello, Reagent."/>
+<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=20&duration=2600&pause=900&color=D23B30&center=true&vCenter=true&width=720&lines=Hello%2C+Reagent.+%F0%9F%A9%B8;Five+monitoring+terminals+await+you.;Pick+one.+Double-click.+Go+live.;Murkoff+is+always+watching...+%F0%9F%91%81%EF%B8%8F" alt="Hello, Reagent."/>
 
 <br/>
 
 <img src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-1a0d0d?style=for-the-badge&logo=windows&logoColor=e8dcc4&labelColor=0b0707"/>
 <img src="https://img.shields.io/badge/OBS-Browser%20Source-1a0d0d?style=for-the-badge&logo=obsstudio&logoColor=e8dcc4&labelColor=0b0707"/>
 <img src="https://img.shields.io/badge/TWITCH-Ready-7a2420?style=for-the-badge&logo=twitch&logoColor=e8dcc4&labelColor=0b0707"/>
-<img src="https://img.shields.io/badge/OVERLAYS-7-7a2420?style=for-the-badge&labelColor=0b0707"/>
+<img src="https://img.shields.io/badge/OVERLAYS-5-7a2420?style=for-the-badge&labelColor=0b0707"/>
 <img src="https://img.shields.io/badge/PRICE-FREE-1a0d0d?style=for-the-badge&labelColor=0b0707"/>
 
 <br/><br/>
@@ -40,53 +40,39 @@ Every overlay below is **live footage of the real overlay** running. Pick the on
 
 <table>
 <tr>
-<td align="center" width="50%">
-<img src="assets/previews/01_original_terminal.gif" height="300" alt="Original Terminal"/><br/>
+<td align="center" colspan="2">
+<img src="assets/previews/01_original_terminal.gif" height="340" alt="Original Terminal"/><br/>
 <b>📺 #01 · Original Terminal</b><br/>
 <sub>Classic CRT terminal · 590 × 720</sub><br/>
 <a href="overlays/01_Original_Terminal">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/01_Original_Terminal.zip"><b>⬇️ Download</b></a>
 </td>
+</tr>
+<tr>
 <td align="center" width="50%">
-<img src="assets/previews/02_vertical_terminal_v3.gif" height="300" alt="Vertical Terminal V3"/><br/>
-<b>🖥️ #02 · Vertical Terminal V3</b><br/>
-<sub>Tall metal terminal · 631 × 923</sub><br/>
-<a href="overlays/02_Vertical_Terminal_V3">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Vertical_Terminal_V3.zip"><b>⬇️ Download</b></a>
-</td>
-</tr>
-<tr>
-<td align="center">
-<img src="assets/previews/03_subject_log_v4.gif" width="100%" alt="Subject Log V4"/><br/>
-<b>📁 #03 · Subject Log V4</b><br/>
+<img src="assets/previews/02_subject_log_v4.gif" width="100%" alt="Subject Log V4"/><br/>
+<b>📁 #02 · Subject Log V4</b><br/>
 <sub>Wide cinematic banner · 758 × 270</sub><br/>
-<a href="overlays/03_Subject_Log_V4">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Subject_Log_V4.zip"><b>⬇️ Download</b></a>
+<a href="overlays/02_Subject_Log_V4">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Subject_Log_V4.zip"><b>⬇️ Download</b></a>
 </td>
-<td align="center">
-<img src="assets/previews/04_compact_monitor_v5.gif" width="100%" alt="Compact Monitor V5"/><br/>
-<b>📟 #04 · Compact Monitor V5</b><br/>
+<td align="center" width="50%">
+<img src="assets/previews/03_compact_monitor_v5.gif" width="100%" alt="Compact Monitor V5"/><br/>
+<b>📟 #03 · Compact Monitor V5</b><br/>
 <sub>Small & clean · 520 × 154</sub><br/>
-<a href="overlays/04_Compact_Monitor_V5">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_Compact_Monitor_V5.zip"><b>⬇️ Download</b></a>
+<a href="overlays/03_Compact_Monitor_V5">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Compact_Monitor_V5.zip"><b>⬇️ Download</b></a>
 </td>
 </tr>
 <tr>
-<td align="center">
-<img src="assets/previews/05_ocr_v2.gif" width="100%" alt="OCR V2"/><br/>
-<b>🧠 #05 · OCR V2 — Green Phosphor</b><br/>
+<td align="center" width="50%">
+<img src="assets/previews/04_ocr_v2.gif" width="100%" alt="OCR V2 — Green Phosphor"/><br/>
+<b>🧠 #04 · OCR V2 — Green Phosphor</b><br/>
 <sub>Auto-reads trial name · 900 × 220</sub><br/>
-<a href="overlays/05_OCR_V2">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V2.zip"><b>⬇️ Download</b></a>
+<a href="overlays/04_OCR_V2">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_OCR_V2.zip"><b>⬇️ Download</b></a>
 </td>
-<td align="center">
-<img src="assets/previews/06_ocr_v3.gif" width="100%" alt="OCR V3"/><br/>
-<b>👁️ #06 · OCR V3 — Flagship</b><br/>
+<td align="center" width="50%">
+<img src="assets/previews/05_ocr_v3.gif" width="100%" alt="OCR V3 — Flagship"/><br/>
+<b>👁️ #05 · OCR V3 — Flagship</b><br/>
 <sub>Auto-reads name + tracks best run · 900 × 220</sub><br/>
-<a href="overlays/06_OCR_V3">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/06_OCR_V3.zip"><b>⬇️ Download</b></a>
-</td>
-</tr>
-<tr>
-<td align="center" colspan="2">
-<img src="assets/previews/07_ocr_v3_easterman.gif" width="60%" alt="OCR V3 Easterman Edition"/><br/>
-<b>🎭 #07 · OCR V3 — Easterman Edition</b><br/>
-<sub>OCR V3 + a surprise guest who drops in every minute or two… 900 × 220</sub><br/>
-<a href="overlays/07_OCR_V3_Easterman_Edition">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/07_OCR_V3_Easterman_Edition.zip"><b>⬇️ Download</b></a>
+<a href="overlays/05_OCR_V3">📂 Files</a> · <a href="https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V3.zip"><b>⬇️ Download</b></a>
 </td>
 </tr>
 </table>
@@ -95,14 +81,13 @@ Every overlay below is **live footage of the real overlay** running. Pick the on
 
 | If you want… | Get this one |
 |---|---|
-| 🟢 **The easiest setup possible** | **#04 Compact Monitor V5** — small, clean, no extra installs |
-| 📺 A big, eye-catching terminal in the corner of your stream | **#01 Original Terminal** or **#02 Vertical Terminal V3** |
-| 🎬 A wide banner across the top or bottom of your screen | **#03 Subject Log V4** |
-| 🧠 The trial **name** to fill in **automatically** | **#06 OCR V3** *(needs one extra free program — Tesseract)* |
-| 😱 Automatic names **+ a jump-scare for chat** | **#07 OCR V3 — Easterman Edition** |
+| 🟢 **The easiest setup possible** | **#03 Compact Monitor V5** — small, clean, no extra installs |
+| 📺 A big, eye-catching terminal in the corner of your stream | **#01 Original Terminal** |
+| 🎬 A wide banner across the top or bottom of your screen | **#02 Subject Log V4** |
+| 🧠 The trial **name** to fill in **automatically** | **#05 OCR V3** *(needs one extra free program — Tesseract)* |
 
 > [!TIP]
-> **Manual vs OCR, in one sentence:** with the **manual** overlays (#01–#04) you type the trial name yourself on a little control page; with the **OCR** overlays (#05–#07) the app *reads* the trial name from your screen for you. In **all** of them, you press **`F8`** to add +1 to the counter.
+> **Manual vs OCR, in one sentence:** with the **manual** overlays (#01–#03) you type the trial name yourself on a little control page; with the **OCR** overlays (#04–#05) the app *reads* the trial name from your screen for you. In **all** of them, you press **`F8`** to add +1 to the counter.
 
 <img src="assets/banners/divider.svg" width="100%"/>
 
@@ -113,12 +98,10 @@ Click a button — the ZIP downloads straight away. No GitHub account needed.
 | # | Overlay | Type | OBS size (W × H) | Extra install? | Folder in this repo | Download |
 |:-:|---|:-:|:-:|:-:|---|:-:|
 | 01 | 📺 Original Terminal | Manual | **590 × 720** | — | [`overlays/01_Original_Terminal`](overlays/01_Original_Terminal) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/01_Original_Terminal.zip) |
-| 02 | 🖥️ Vertical Terminal V3 | Manual | **631 × 923** | — | [`overlays/02_Vertical_Terminal_V3`](overlays/02_Vertical_Terminal_V3) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Vertical_Terminal_V3.zip) |
-| 03 | 📁 Subject Log V4 | Manual | **758 × 270** | — | [`overlays/03_Subject_Log_V4`](overlays/03_Subject_Log_V4) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Subject_Log_V4.zip) |
-| 04 | 📟 Compact Monitor V5 | Manual | **520 × 154** | — | [`overlays/04_Compact_Monitor_V5`](overlays/04_Compact_Monitor_V5) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_Compact_Monitor_V5.zip) |
-| 05 | 🧠 OCR V2 — Green Phosphor | OCR | **900 × 220** | Tesseract | [`overlays/05_OCR_V2`](overlays/05_OCR_V2) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V2.zip) |
-| 06 | 👁️ OCR V3 — Flagship | OCR | **900 × 220** | Tesseract | [`overlays/06_OCR_V3`](overlays/06_OCR_V3) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/06_OCR_V3.zip) |
-| 07 | 🎭 OCR V3 — Easterman Edition | OCR | **900 × 220** | Tesseract | [`overlays/07_OCR_V3_Easterman_Edition`](overlays/07_OCR_V3_Easterman_Edition) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/07_OCR_V3_Easterman_Edition.zip) |
+| 02 | 📁 Subject Log V4 | Manual | **758 × 270** | — | [`overlays/02_Subject_Log_V4`](overlays/02_Subject_Log_V4) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Subject_Log_V4.zip) |
+| 03 | 📟 Compact Monitor V5 | Manual | **520 × 154** | — | [`overlays/03_Compact_Monitor_V5`](overlays/03_Compact_Monitor_V5) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Compact_Monitor_V5.zip) |
+| 04 | 🧠 OCR V2 — Green Phosphor | OCR | **900 × 220** | Tesseract | [`overlays/04_OCR_V2`](overlays/04_OCR_V2) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_OCR_V2.zip) |
+| 05 | 👁️ OCR V3 — Flagship | OCR | **900 × 220** | Tesseract | [`overlays/05_OCR_V3`](overlays/05_OCR_V3) | [**⬇️ ZIP**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V3.zip) |
 
 📦 **Want all of them?** [**Download the whole collection**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/archive/refs/heads/main.zip) — every overlay is inside the `overlays` folder.
 
@@ -142,9 +125,9 @@ Python is the free engine that runs the overlay in the background.
 > [!WARNING]
 > If you forget the **Add python.exe to PATH** box, the overlay won't start. Just run the installer again, choose **Modify**, and tick it.
 
-### 🔹 Step 2 — Install Tesseract *(OCR overlays #05, #06, #07 only)*
+### 🔹 Step 2 — Install Tesseract *(OCR overlays #04 and #05 only)*
 
-> 🟢 Using a **manual** overlay (#01–#04)? **Skip this step.**
+> 🟢 Using a **manual** overlay (#01–#03)? **Skip this step.**
 
 Tesseract is the free "reading eye" 👁️ that lets the overlay read the trial name off your screen.
 
@@ -181,7 +164,7 @@ Tesseract is the free "reading eye" 👁️ that lets the overlay read the trial
    | Setting | Value |
    |---|---|
    | **URL** | `http://127.0.0.1:8765/` |
-   | **Width / Height** | Use the size for your overlay from the [table above](#-quick-download) (e.g. **520 × 154** for #04) |
+   | **Width / Height** | Use the size for your overlay from the [table above](#-quick-download) (e.g. **520 × 154** for #03) |
    | **Shutdown source when not visible** | ❌ **Off** |
    | **Use custom frame rate** *(OCR overlays)* | ✅ On → **30** |
 
@@ -215,7 +198,7 @@ While the black window is open, visit **http://127.0.0.1:8765/control** in your 
 - 🔢 Jump to any trial number
 - 🔁 Reset, hide or show the overlay
 - 🧠 *(OCR builds)* Edit the list of trial names the app looks for
-- 🏆 *(OCR V3 / Easterman)* Set your **highest trial** record
+- 🏆 *(OCR V3)* Set your **highest trial** record
 
 > [!TIP]
 > 💡 Add the control panel to OBS as a **Custom Browser Dock** (*Docks → Custom Browser Docks…*, URL `http://127.0.0.1:8765/control`) so you can change the trial name without leaving OBS.
@@ -241,99 +224,68 @@ While the black window is open, visit **http://127.0.0.1:8765/control** in your 
 </details>
 
 <details>
-<summary><b>02 — Vertical Terminal V3</b> 🖥️ &nbsp;·&nbsp; tall metal terminal</summary>
+<summary><b>02 — Subject Log V4</b> 📁 &nbsp;·&nbsp; wide cinematic banner</summary>
 <br/>
 
-<img src="assets/previews/02_vertical_terminal_v3.gif" height="420"/>
+<img src="assets/previews/02_subject_log_v4.gif" width="640"/>
 
-**SUBJECT FILE #002 · REVISED TERMINAL INTERFACE**
-
-- 🔩 Taller metal casing with textured surfaces and lighting
-- ⚡ Animated counter transitions
-- ✍️ Manual trial name
-- 📂 Path: [`overlays/02_Vertical_Terminal_V3`](overlays/02_Vertical_Terminal_V3) · OBS size **631 × 923** · needs **Python only**
-
-[**⬇️ Download Vertical Terminal V3**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Vertical_Terminal_V3.zip)
-</details>
-
-<details>
-<summary><b>03 — Subject Log V4</b> 📁 &nbsp;·&nbsp; wide cinematic banner</summary>
-<br/>
-
-<img src="assets/previews/03_subject_log_v4.gif" width="640"/>
-
-**SUBJECT FILE #003 · SUBJECT LOG INTERFACE**
+**SUBJECT FILE #002 · SUBJECT LOG INTERFACE**
 
 - 🎬 Big "TRIAL 9" headline with the trial name underneath
 - 🔴 REC indicator, "NO WAY OUT" and "KEEP MOVING" field notes
 - ✍️ Manual trial name
-- 📂 Path: [`overlays/03_Subject_Log_V4`](overlays/03_Subject_Log_V4) · OBS size **758 × 270** · needs **Python only**
+- 📂 Path: [`overlays/02_Subject_Log_V4`](overlays/02_Subject_Log_V4) · OBS size **758 × 270** · needs **Python only**
 
-[**⬇️ Download Subject Log V4**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Subject_Log_V4.zip)
+[**⬇️ Download Subject Log V4**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/02_Subject_Log_V4.zip)
 </details>
 
 <details>
-<summary><b>04 — Compact Monitor V5</b> 📟 &nbsp;·&nbsp; small & clean</summary>
+<summary><b>03 — Compact Monitor V5</b> 📟 &nbsp;·&nbsp; small & clean</summary>
 <br/>
 
-<img src="assets/previews/04_compact_monitor_v5.gif" width="520"/>
+<img src="assets/previews/03_compact_monitor_v5.gif" width="520"/>
 
-**SUBJECT FILE #004 · COMPACT MONITORING INTERFACE**
+**SUBJECT FILE #003 · COMPACT MONITORING INTERFACE**
 
 - 📏 Takes up very little screen space
 - 📡 Signal-lock, scan-sweep and reset animations
 - 🟥 "PROGRAM ACTIVE" therapy status
-- 📂 Path: [`overlays/04_Compact_Monitor_V5`](overlays/04_Compact_Monitor_V5) · OBS size **520 × 154** · needs **Python only**
+- 📂 Path: [`overlays/03_Compact_Monitor_V5`](overlays/03_Compact_Monitor_V5) · OBS size **520 × 154** · needs **Python only**
 
-[**⬇️ Download Compact Monitor V5**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_Compact_Monitor_V5.zip)
+[**⬇️ Download Compact Monitor V5**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/03_Compact_Monitor_V5.zip)
 </details>
 
 <details>
-<summary><b>05 — OCR V2 · Green Phosphor</b> 🧠 &nbsp;·&nbsp; reads the trial name for you</summary>
+<summary><b>04 — OCR V2 · Green Phosphor</b> 🧠 &nbsp;·&nbsp; reads the trial name for you</summary>
 <br/>
 
-<img src="assets/previews/05_ocr_v2.gif" width="480"/>
+<img src="assets/previews/04_ocr_v2.gif" width="480"/>
 
-**SUBJECT FILE #005 · SCREEN RECOGNITION SYSTEM**
+**SUBJECT FILE #004 · SCREEN RECOGNITION SYSTEM**
 
 - 👁️ Reads the trial name from your screen automatically
 - 🟢 Green phosphor terminal style
 - ✍️ Manual correction if it reads something wrong
-- 📂 Path: [`overlays/05_OCR_V2`](overlays/05_OCR_V2) · OBS size **900 × 220** · needs **Python + Tesseract**
+- 📂 Path: [`overlays/04_OCR_V2`](overlays/04_OCR_V2) · OBS size **900 × 220** · needs **Python + Tesseract**
 
-[**⬇️ Download OCR V2**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V2.zip)
+[**⬇️ Download OCR V2**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/04_OCR_V2.zip)
 </details>
 
 <details>
-<summary><b>06 — OCR V3 · Flagship</b> 👁️ &nbsp;·&nbsp; auto names + best-run tracking</summary>
+<summary><b>05 — OCR V3 · Flagship</b> 👁️ &nbsp;·&nbsp; auto names + best-run tracking</summary>
 <br/>
 
-<img src="assets/previews/06_ocr_v3.gif" width="480"/>
+<img src="assets/previews/05_ocr_v3.gif" width="480"/>
 
-**SUBJECT FILE #006 · ADVANCED SCREEN RECOGNITION**
+**SUBJECT FILE #005 · ADVANCED SCREEN RECOGNITION**
 
 - 👁️ Reads the trial name from your screen automatically
 - 🏆 Remembers your **highest trial** separately from the current one
 - 🧠 Smarter matching — needs a couple of matching reads in a row before it trusts a name
 - 🩸 Murkoff red & bone colour scheme
-- 📂 Path: [`overlays/06_OCR_V3`](overlays/06_OCR_V3) · OBS size **900 × 220** · needs **Python + Tesseract**
+- 📂 Path: [`overlays/05_OCR_V3`](overlays/05_OCR_V3) · OBS size **900 × 220** · needs **Python + Tesseract**
 
-[**⬇️ Download OCR V3**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/06_OCR_V3.zip)
-</details>
-
-<details>
-<summary><b>07 — OCR V3 · Easterman Edition</b> 🎭 &nbsp;·&nbsp; he's watching…</summary>
-<br/>
-
-<img src="assets/previews/07_ocr_v3_easterman.gif" width="570"/>
-
-**SUBJECT FILE #007 · CLASSIFIED**
-
-- Everything in **OCR V3**, plus…
-- 🎭 A masked figure **flickers onto your overlay every ~1–2.5 minutes** with the caption *"WE ARE WATCHING"*. Chat will notice. 😈
-- 📂 Path: [`overlays/07_OCR_V3_Easterman_Edition`](overlays/07_OCR_V3_Easterman_Edition) · OBS size **900 × 220** · needs **Python + Tesseract**
-
-[**⬇️ Download Easterman Edition**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/07_OCR_V3_Easterman_Edition.zip)
+[**⬇️ Download OCR V3**](https://github.com/SulemanMohiuddin/TheOutlastTrials_Escalation_Overlays/raw/main/downloads/05_OCR_V3.zip)
 </details>
 
 <img src="assets/banners/divider.svg" width="100%"/>
@@ -366,7 +318,7 @@ Python isn't installed, or **Add python.exe to PATH** wasn't ticked. Redo [Step 
 <details>
 <summary>🧠 <b>OCR isn't picking up the trial name</b></summary>
 
-- Make sure **Tesseract** is installed ([Step 2](#-step-2--install-tesseract-ocr-overlays-05-06-07-only)).
+- Make sure **Tesseract** is installed ([Step 2](#-step-2--install-tesseract-ocr-overlays-04-and-05-only)).
 - The trial name has to be **visible on screen** — OCR can't read what isn't shown.
 - If your game is on a **second monitor**, change `"monitor"` in `config.json` to `2`.
 - The name must be in the trial list — add it on the control page.
