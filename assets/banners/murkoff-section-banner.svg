@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="76" viewBox="0 0 1200 76">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#090b09"/><stop offset="0.52" stop-color="#241010"/><stop offset="1" stop-color="#54191b"/></linearGradient>
+  <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 5.5H6" stroke="#c34a4a" stroke-opacity=".10" stroke-width=".6"/></pattern>
+</defs>
+<rect width="1200" height="76" rx="5" fill="url(#bg)"/>
+<rect width="1200" height="76" rx="5" fill="url(#scan)"/>
+<path d="M0 7H1200M0 69H1200" stroke="#a93235" stroke-opacity=".75" stroke-width="1"/>
+<path d="M18 18H74M18 24H48M1124 18H1182M1150 24H1182" stroke="#d0bca4" stroke-opacity=".5" stroke-width="1"/>
+<text x="600" y="31" fill="#d7c9b4" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="4">MURKOFF CORPORATION  //  SINYALA FACILITY</text>
+<text x="600" y="53" fill="#b94040" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3">ESCALATION MONITORING DIVISION</text>
+</svg>

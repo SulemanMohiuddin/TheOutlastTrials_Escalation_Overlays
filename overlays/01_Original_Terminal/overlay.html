@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murkoff Escalation Terminal</title>
+<style>
+:root{
+ --metal:#566057;--metal-hi:#8d988a;--metal-dark:#171e1c;
+ --glass:#1b3027;--phosphor:#eff5d5;--phosphor-dim:#b4c4a7;
+ --red:#6f2925;--red-edge:#a45a48;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{display:flex;align-items:center;justify-content:center}
+#terminal{
+ position:relative;width:min(94vw,590px);aspect-ratio:397/720;
+ max-height:98vh;filter:drop-shadow(0 15px 22px rgba(0,0,0,.48));
+ transform-origin:center;transition:opacity .28s ease,transform .28s ease;
+}
+.shell{
+ position:absolute;inset:0;border-radius:42px;
+ background:linear-gradient(135deg,#151d1b 0%,#59645b 12%,#303a35 50%,#111816 100%);
+ border:8px solid #111816;box-shadow:inset 0 0 0 4px #a4ad9a,inset 0 0 0 10px #333d37,0 0 0 2px #0b100e;
+}
+.inner{
+ position:absolute;inset:17px;border-radius:29px;
+ background:linear-gradient(145deg,#687268,#505b53 48%,#414c45);
+ border:5px solid #1a211e;box-shadow:inset 0 0 0 3px #8c9587,inset 0 0 25px rgba(0,0,0,.55);
+}
+.brand{
+ position:absolute;top:4.4%;left:50%;transform:translateX(-50%);
+ width:56%;height:4.8%;display:flex;align-items:center;justify-content:center;
+ border:2px solid #252e29;border-radius:4px;background:#b3b39a;color:#28332c;
+ font:700 clamp(8px,1.7vw,13px) 'Courier New',monospace;letter-spacing:1.5px;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);
+}
+.bezel{
+ position:absolute;left:13%;top:15%;width:74%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 50% 48%,#1d3028 0 66%,#090f0e 68% 75%,#bdc5a9 76% 79%,#18211d 81% 100%);
+ border:5px solid #111917;
+ box-shadow:0 0 0 4px #aeb7a0,0 0 0 9px #1a211e,inset 0 0 18px #030706;
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.screen{
+ position:absolute;inset:8.5%;border-radius:50%;overflow:hidden;
+ background:radial-gradient(circle at 50% 45%,#294335 0%,#1b3027 58%,#101d18 100%);
+ box-shadow:inset 0 0 28px rgba(0,0,0,.55);
+}
+.ring{position:absolute;border:1px solid rgba(210,224,197,.42);border-radius:50%;inset:3%}
+.ring.r2{inset:7%;border-color:rgba(194,214,190,.28)}
+.ring.r3{inset:11%;border-color:rgba(194,214,190,.17)}
+.glass-shine{
+ position:absolute;inset:2%;border-radius:50%;pointer-events:none;
+ background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 24% 72%,rgba(0,0,0,.12));
+}
+.screen-content{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:12% 5%;color:var(--phosphor);
+}
+.kicker{font:700 clamp(8px,1.65vw,13px) 'Courier New',monospace;letter-spacing:.08em;color:#c4cfad;white-space:nowrap}
+.current{margin-top:7%;font:700 clamp(8px,1.4vw,11px) 'Courier New',monospace;color:#a9b99c;letter-spacing:.1em}
+.number{
+ margin-top:5%;font:700 clamp(44px,10.5vw,76px)/.98 'Arial Narrow',Arial,sans-serif;
+ letter-spacing:.055em;color:#f0f5d7;text-shadow:0 0 8px rgba(213,239,186,.35),0 0 22px rgba(166,211,153,.15);
+}
+.caption{margin-top:4%;font:700 clamp(8px,1.35vw,11px) 'Courier New',monospace;letter-spacing:.14em;color:#b4c3a4}
+.status{
+ margin-top:7%;min-width:55%;padding:5px 9px;border-radius:5px;
+ border:1px solid var(--red-edge);background:linear-gradient(180deg,#79312b,#55221f);
+ color:#e8c6ad;font:700 clamp(7px,1.2vw,10px) 'Courier New',monospace;letter-spacing:.08em;
+ box-shadow:inset 0 1px rgba(255,255,255,.12);
+}
+.deck{
+ position:absolute;left:12%;top:82.5%;width:76%;height:8.5%;
+ clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);
+ background:linear-gradient(180deg,#879183,#3c4941 24%,#252f2a 100%);
+ border:2px solid #a0a995;filter:drop-shadow(0 4px 2px #101614);
+}
+.controls{
+ position:absolute;left:21%;top:84%;width:58%;height:5%;
+ display:flex;align-items:center;justify-content:space-between;padding:0 3%;
+}
+.switches{display:flex;gap:8px}
+.switch{width:11px;height:11px;border-radius:3px;background:linear-gradient(#c1c7ad,#5b675d);border:1px solid #202925;box-shadow:0 1px 2px #101513}
+.keypad{display:grid;grid-template-columns:repeat(4,12px);gap:3px;padding:5px 7px;background:#111816;border:2px solid #879184;border-radius:4px}
+.keypad i{height:5px;background:#a4ad98;border-radius:1px}
+.lower{
+ position:absolute;left:27%;top:92%;width:46%;height:5.5%;border-radius:7px;
+ background:linear-gradient(180deg,#111917,#202a25);border:3px solid #778276;
+ box-shadow:inset 0 0 0 2px #090f0d;display:flex;align-items:center;justify-content:center;
+ color:#9ca992;font:700 clamp(6px,1vw,9px) 'Courier New',monospace;letter-spacing:.08em;
+}
+.bolt{position:absolute;width:8px;height:8px;border-radius:50%;background:#222b27;border:1px solid #b0b6a1;box-shadow:inset 0 0 0 2px #566057}
+.b1{left:7%;top:7%}.b2{right:7%;top:7%}.b3{left:7%;bottom:7%}.b4{right:7%;bottom:7%}
+#terminal.hidden{opacity:0;transform:scale(.96);pointer-events:none}
+.glitching .number{animation:numberGlitch .48s steps(2,end)}
+.glitching .screen{animation:screenGlitch .48s steps(2,end)}
+@keyframes numberGlitch{
+ 0%{transform:translateX(0);text-shadow:0 0 8px #dff4c7}
+ 18%{transform:translateX(-3px);filter:hue-rotate(28deg) contrast(1.5)}
+ 36%{transform:translateX(2px);text-shadow:3px 0 #b64c43,-2px 0 #79a88b}
+ 55%{transform:translateX(-1px);filter:brightness(1.6)}
+ 100%{transform:none;filter:none}
+}
+@keyframes screenGlitch{
+ 0%,100%{filter:none}
+ 20%{filter:brightness(1.28) saturate(1.3)}
+ 45%{filter:contrast(1.3) hue-rotate(-8deg)}
+ 70%{filter:brightness(.88)}
+}
+.resetting .screen{animation:resetFlash .65s steps(2,end)}
+@keyframes resetFlash{0%,100%{filter:none}25%{filter:brightness(1.8) sepia(.5)}50%{filter:contrast(2) hue-rotate(-25deg)}75%{filter:brightness(.65)}}
+@media (min-width:700px){#terminal{width:min(80vh,590px)}}
+</style>
+</head>
+<body>
+<div id="terminal">
+ <div class="shell">
+  <div class="inner">
+   <div class="brand">MURKOFF // TERMINAL</div>
+   <div class="bezel">
+    <div class="screen" id="screen">
+     <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+     <div class="screen-content">
+      <div class="kicker" id="trialName">ESCALATION THERAPY</div>
+      <div class="current">CURRENT RUN</div>
+      <div class="number" id="number">001</div>
+      <div class="caption">TRIAL COUNT</div>
+      <div class="status" id="status">PROGRAM ACTIVE</div>
+     </div>
+     <div class="glass-shine"></div>
+    </div>
+   </div>
+   <div class="deck"></div>
+   <div class="controls"><div class="switches"><i class="switch"></i><i class="switch"></i><i class="switch"></i></div>
+    <div class="keypad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+   <div class="lower">ESCALATION COUNTER&nbsp; // &nbsp;MURKOFF</div>
+   <i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i><i class="bolt b4"></i>
+  </div>
+ </div>
+</div>
+<script>
+const terminal=document.getElementById('terminal');
+const numberEl=document.getElementById('number');
+const nameEl=document.getElementById('trialName');
+let revision=-1;
+let lastTrial=null;
+async function refresh(){
+ try{
+  const response=await fetch('/api/state?ts='+Date.now(),{cache:'no-store'});
+  const s=await response.json();
+  if(s.revision!==revision){
+   numberEl.textContent=String(s.trial).padStart(3,'0');
+   nameEl.textContent=s.trial_name || 'ESCALATION THERAPY';
+   if(revision!==-1 && lastTrial!==s.trial){
+    terminal.classList.remove('glitching','resetting');void terminal.offsetWidth;
+    terminal.classList.add(s.trial===1 && lastTrial>1?'resetting':'glitching');
+    setTimeout(()=>terminal.classList.remove('glitching','resetting'),700);
+   } else if(revision!==-1 && nameEl.textContent!=='' ){
+    terminal.classList.remove('glitching');void terminal.offsetWidth;terminal.classList.add('glitching');
+    setTimeout(()=>terminal.classList.remove('glitching'),600);
+   }
+   lastTrial=s.trial;revision=s.revision;
+  }
+  terminal.classList.toggle('hidden',!s.visible);
+ }catch(e){}
+}
+setInterval(refresh,200);refresh();
+</script>
+</body>
+</html>

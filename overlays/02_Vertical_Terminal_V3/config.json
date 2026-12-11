@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "initial_trial": 1,
+  "hotkeys": {
+    "next": "F8",
+    "previous": "F9",
+    "reset": "F10",
+    "toggle": "F11"
+  }
+}

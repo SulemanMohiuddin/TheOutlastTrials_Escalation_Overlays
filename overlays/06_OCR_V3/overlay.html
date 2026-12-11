@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murkoff Escalation Overlay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+:root{--paper:#e7e1d2;--muted:#aaa28e;--red:#a8322b;--redhot:#e14a3c;--gold:#c6a66a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{display:flex;align-items:flex-start;justify-content:flex-start;padding:18px;color:var(--paper)}
+.panel{position:relative;width:max-content;min-width:440px;max-width:min(720px,calc(100vw - 36px));padding:15px 23px 13px;background:linear-gradient(112deg,rgba(5,6,6,.96),rgba(22,20,17,.91));border:1px solid rgba(155,143,116,.42);border-left:4px solid var(--red);box-shadow:0 9px 34px rgba(0,0,0,.56),0 0 24px rgba(140,35,27,.13);overflow:hidden;clip-path:polygon(0 0,97.5% 0,100% 8%,100% 100%,2% 100%,0 93%);transition:opacity .25s}
+.panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(235,225,200,.035) 4px),linear-gradient(90deg,transparent 0 76%,rgba(160,44,35,.07));pointer-events:none}
+.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.3) 100%)}
+.top,.bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;font:11px 'Share Tech Mono',monospace;letter-spacing:2px;color:var(--muted)}
+.brand{color:#c9c0aa}.signal{white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;background:var(--redhot);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--redhot);animation:pulse 1.8s infinite}
+.rule{position:relative;z-index:1;height:1px;background:linear-gradient(90deg,var(--red),rgba(178,158,119,.4),transparent);margin:10px 0 12px}
+.number{position:relative;z-index:1;font:700 clamp(58px,8vw,76px)/.95 'Rajdhani','Arial Narrow',sans-serif;letter-spacing:1px;text-align:center;color:#eee9dc;text-shadow:2px 2px rgba(114,28,24,.85),0 0 18px rgba(226,211,175,.17);transition:filter .18s,transform .18s;white-space:nowrap}
+.label{position:relative;z-index:1;font:600 11px 'Share Tech Mono',monospace;letter-spacing:4px;text-align:center;color:#bd5145;margin:5px 0 10px}
+.name{position:relative;z-index:1;font:700 clamp(20px,3vw,25px)/1.08 'Rajdhani',sans-serif;letter-spacing:1.6px;text-transform:uppercase;text-align:center;color:#f0ecdf;min-height:28px;max-width:670px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 5px #000}
+.bottom{margin-top:12px;font-size:10px;letter-spacing:1.5px}.highest{color:var(--gold);white-space:nowrap}.highest b{font:700 18px 'Rajdhani',sans-serif;color:#f0d8a5;margin-left:5px}
+.glitch{animation:glitch .48s steps(2,end)}.hidden{display:none}
+.scan{position:absolute;z-index:2;left:0;right:0;top:-4px;height:2px;background:rgba(232,230,207,.24);box-shadow:0 0 8px rgba(225,225,200,.3);pointer-events:none;animation:scan 7s linear infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:none}}
+@keyframes scan{to{top:100%}}
+@keyframes glitch{0%{transform:translateX(0);filter:none}18%{transform:translateX(-3px);filter:hue-rotate(24deg)}42%{transform:translateX(3px);filter:contrast(1.7)}68%{transform:translateX(-1px);filter:brightness(1.5)}100%{transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <div class="top"><span class="brand">◈ MURKOFF CORPORATION</span><span class="signal"><i class="dot"></i><span id="live">SUBJECT ACTIVE</span></span></div>
+  <div class="rule"></div>
+  <div class="number" id="number">TRIAL 1</div>
+  <div class="label">ESCALATION TRIAL</div>
+  <div class="name" id="name">AWAITING TRIAL IDENTIFICATION</div>
+  <div class="rule"></div>
+  <div class="bottom"><span>◈ SINYALA FACILITY</span><span class="highest">HIGHEST TRIAL <b id="highest">7</b></span></div>
+  <div class="scan"></div>
+</div>
+<script>
+const numberEl=document.getElementById('number'),nameEl=document.getElementById('name'),panel=document.getElementById('panel');
+let lastRevision=-1;
+async function refresh(){
+ try{
+  const r=await fetch('/api/state?ts='+Date.now(),{cache:'no-store'}),s=await r.json();
+  if(s.revision!==lastRevision){
+   numberEl.textContent='TRIAL '+String(Math.max(1,Number(s.trial)||1));
+   nameEl.textContent=s.trial_name||'AWAITING TRIAL IDENTIFICATION';
+   document.getElementById('highest').textContent=String(Math.max(1,Number(s.highest_trial)||1));
+   document.getElementById('live').textContent=s.visible?'SUBJECT ACTIVE':'RECORDING PAUSED';
+   panel.classList.remove('hidden');
+   if(lastRevision!==-1){numberEl.classList.remove('glitch');nameEl.classList.remove('glitch');void numberEl.offsetWidth;numberEl.classList.add('glitch');nameEl.classList.add('glitch');}
+   lastRevision=s.revision;
+  }
+  panel.classList.toggle('hidden',!s.visible);
+ }catch(e){}
+}
+setInterval(refresh,250);refresh();
+</script>
+</body>
+</html>

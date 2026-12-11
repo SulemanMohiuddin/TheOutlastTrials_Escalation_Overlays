@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murkoff Subject Log — Escalation Counter</title>
+<style>
+:root{
+ --paper:#e2dfca;
+ --olive:#929879;
+ --olive-dim:#626b52;
+ --red:#a83b30;
+ --line:rgba(146,152,121,.32);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{display:flex;align-items:center;justify-content:center}
+#terminal{
+ position:relative;width:min(98vw,1100px);aspect-ratio:758/270;max-height:96vh;
+ color:var(--paper);font-family:"Courier New",monospace;
+ filter:drop-shadow(0 8px 20px rgba(0,0,0,.55));
+ transform-origin:center;transition:opacity .25s ease,transform .25s ease;
+}
+.panel{
+ position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 45%,#1b2117 0%,#11150f 48%,#090c08 100%);
+ border:1px solid rgba(146,152,121,.42);
+ box-shadow:inset 0 0 0 1px rgba(4,6,4,.9),inset 0 0 34px rgba(0,0,0,.62);
+}
+.panel:before{
+ content:"";position:absolute;inset:10px;pointer-events:none;
+ border:1px solid rgba(146,152,121,.16);
+}
+.topline{
+ position:absolute;left:4.2%;right:4.2%;top:9%;height:13%;
+ display:flex;align-items:center;justify-content:space-between;z-index:2;
+ border-bottom:1px solid var(--line);
+}
+.corp{font:bold clamp(9px,1.55vw,15px) Arial,sans-serif;letter-spacing:.09em;color:var(--olive)}
+.rec{font-size:clamp(7px,1.05vw,10px);letter-spacing:.13em;color:#b04b3e}
+.rec:before{
+ content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;
+ background:#b84437;box-shadow:0 0 6px rgba(184,68,55,.65);vertical-align:1px;
+ animation:recPulse 1.8s infinite;
+}
+.kicker{
+ position:absolute;left:4.2%;top:27%;z-index:2;
+ color:var(--olive);font-size:clamp(7px,1.15vw,11px);letter-spacing:.15em;
+}
+.kicker:before{content:"PROGRAM  /  ";color:var(--olive-dim)}
+.main{
+ position:absolute;left:19%;right:19%;top:25%;height:53%;z-index:2;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.headline{
+ font:italic 700 clamp(34px,8.5vw,72px)/.94 Arial,sans-serif;
+ letter-spacing:.045em;color:var(--paper);white-space:nowrap;
+ text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+.underline{
+ width:min(76%,470px);height:2px;margin-top:13px;position:relative;
+ background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red) 82%,transparent);
+ opacity:.9;
+}
+.subtitle{
+ margin-top:12px;font:italic 500 clamp(17px,4.1vw,31px)/1 Arial,sans-serif;
+ color:#d2cfba;letter-spacing:.035em;white-space:nowrap;
+ text-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.leftmark{
+ position:absolute;left:4.2%;bottom:22%;z-index:2;
+ color:#b04b3e;font:bold clamp(9px,1.6vw,13px) Arial,sans-serif;
+ letter-spacing:.08em;border-bottom:1px solid rgba(176,75,62,.65);padding-bottom:5px;
+}
+.rightmark{
+ position:absolute;right:4.2%;bottom:20%;z-index:2;text-align:right;
+ font-size:clamp(7px,1.15vw,10px);line-height:1.7;color:var(--olive);
+ letter-spacing:.12em;
+}
+.rightmark strong{display:block;color:#b04b3e;font-weight:normal;letter-spacing:.15em}
+.footer{
+ position:absolute;left:4.2%;right:4.2%;bottom:7%;height:9%;
+ display:flex;align-items:flex-end;justify-content:space-between;z-index:2;
+ border-top:1px solid var(--line);padding-top:7px;
+ color:var(--olive-dim);font-size:clamp(6px,.95vw,9px);letter-spacing:.09em;
+}
+.hidden{opacity:0;transform:scale(.985);pointer-events:none}
+.glitching .panel{animation:panelGlitch .45s steps(2,end)}
+.glitching .headline,.glitching .subtitle{animation:typeGlitch .45s steps(2,end)}
+.resetting .panel{animation:resetGlitch .65s steps(2,end)}
+@keyframes recPulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes typeGlitch{
+ 0%,100%{transform:translateX(0);filter:none}
+ 25%{transform:translateX(-2px);text-shadow:3px 0 var(--red),-2px 0 #849078}
+ 55%{transform:translateX(2px);filter:brightness(1.2)}
+}
+@keyframes panelGlitch{
+ 0%,100%{filter:none}
+ 30%{filter:brightness(1.35) contrast(1.2)}
+ 65%{filter:brightness(.82)}
+}
+@keyframes resetGlitch{
+ 0%,100%{filter:none}
+ 25%{filter:sepia(.35) brightness(1.45)}
+ 55%{filter:contrast(1.5) hue-rotate(-15deg)}
+ 78%{filter:brightness(.72)}
+}
+@media(max-width:480px){
+ .main{left:14%;right:14%}
+ .headline{font-size:clamp(27px,8.5vw,42px)}
+ .subtitle{font-size:clamp(14px,4.1vw,22px)}
+ .leftmark{bottom:18%}
+ .rightmark{bottom:16%}
+}
+</style>
+</head>
+<body>
+<div id="terminal">
+ <div class="panel">
+  <div class="edge"></div>
+  <div class="topline"><div class="corp">MURKOFF CORPORATION</div><div class="rec">REC&nbsp; // &nbsp;SUBJECT LOG</div></div>
+  <div class="kicker">ESCALATION</div>
+  <div class="main">
+   <div class="headline" id="headline">TRIAL 1</div>
+   <div class="underline"></div>
+   <div class="subtitle" id="trialName">ESCALATION THERAPY</div>
+  </div>
+  <div class="leftmark">NO WAY OUT</div>
+  <div class="rightmark">SUBJECT<strong>KEEP MOVING</strong></div>
+  <div class="footer"><span>FIELD NOTES // THERAPY PROGRESSION</span><span>MURKOFF INTERNAL</span></div>
+ </div>
+</div>
+<script>
+const terminal=document.getElementById('terminal');
+const headline=document.getElementById('headline');
+const nameEl=document.getElementById('trialName');
+let revision=-1,lastTrial=null,lastName=null;
+async function refresh(){
+ try{
+  const r=await fetch('/api/state?ts='+Date.now(),{cache:'no-store'});
+  const s=await r.json();
+  if(s.revision!==revision){
+   const n=String(s.trial);
+   headline.textContent='TRIAL '+n;
+   nameEl.textContent=s.trial_name||'ESCALATION THERAPY';
+   if(revision!==-1){
+    terminal.classList.remove('glitching','resetting');void terminal.offsetWidth;
+    terminal.classList.add(lastTrial!==s.trial?(s.trial===1&&lastTrial>1?'resetting':'glitching'):'glitching');
+    setTimeout(()=>terminal.classList.remove('glitching','resetting'),750);
+   }
+   lastTrial=s.trial;lastName=s.trial_name;revision=s.revision;
+  }
+  terminal.classList.toggle('hidden',!s.visible);
+ }catch(e){}
+}
+setInterval(refresh,200);refresh();
+</script>
+</body></html>

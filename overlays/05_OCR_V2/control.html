@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murkoff Counter Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b100b;color:#d5dfcd;font:15px Arial,sans-serif;padding:28px}
+main{max-width:720px;margin:auto;background:#131b12;border:1px solid #35452f;padding:24px;border-radius:10px}
+h1{font-size:22px;letter-spacing:2px;color:#b9d1a5}p,.hint{color:#93a18a;line-height:1.5}
+label{display:block;margin:16px 0 6px;color:#b9d1a5}
+input,textarea,button{font:inherit;border-radius:5px;border:1px solid #52634a;padding:10px;background:#080d08;color:#e2eadc}
+input,textarea{width:100%}textarea{min-height:110px}
+button{cursor:pointer;background:#263622;margin:8px 6px 0 0}button:hover{background:#354b2d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.value{font-size:36px;color:#d5e4c7}
+#msg{color:#b9d1a5;min-height:22px}
+kbd{background:#202a1d;padding:3px 6px;border-radius:4px}
+</style></head><body><main>
+<h1>MURKOFF // ESCALATION CONTROL</h1>
+<p>Local control panel for the OBS overlay. The overlay itself is available at <code>http://127.0.0.1:8765/</code>.</p>
+<div class="grid"><section><label>Current trial number</label><div class="value" id="trial">001</div></section><section><label>Detection status</label><div class="value" id="detect" style="font-size:20px">Waiting</div></section></div>
+<label>Trial name (manual correction)</label><input id="name" placeholder="Enter the current trial name">
+<button onclick="setName()">Set trial name</button><button onclick="clearName()">Clear name</button>
+<label>Trial number</label><input id="num" type="number" min="0" value="1"><button onclick="setTrial()">Set number</button>
+<div><button onclick="act('up')">+1 Trial</button><button onclick="act('down')">−1 Trial</button><button onclick="act('reset')">Reset to 1</button><button onclick="act('toggle')">Hide / Show overlay</button></div>
+<label>Known trial names for OCR matching</label>
+<textarea id="names"></textarea>
+<p class="hint">Enter one official trial name per line. OCR searches the captured game screen for these names. Start with a smaller list of names that you have confirmed appear on your title screen; add more as needed.</p>
+<button onclick="saveNames()">Save trial-name list</button>
+<p id="msg"></p>
+<hr style="border-color:#35452f">
+<p class="hint"><b>Hotkeys:</b> <kbd>F8</kbd> next trial · <kbd>F9</kbd> previous trial · <kbd>F10</kbd> reset to 1 · <kbd>F11</kbd> hide/show overlay.</p>
+<p class="hint">If OCR does not recognize a title, use the manual field above. OCR capture region and Tesseract path are configured in <code>config.json</code>.</p>
+</main>
+<script>
+async function api(path,data){let r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});return r.json()}
+async function load(){let s=await api('/api/state');document.getElementById('trial').textContent=String(s.trial).padStart(3,'0');document.getElementById('detect').textContent=s.detected?'OCR MATCH':'Listening';document.getElementById('name').placeholder=s.trial_name||'Enter the current trial name';let c=await api('/api/config');document.getElementById('names').value=(c.trial_names||[]).join('\n')}
+async function act(action){await api('/api/action',{action});load()}
+async function setName(){let v=document.getElementById('name').value.trim();await api('/api/name',{name:v});document.getElementById('msg').textContent='Trial name updated.';load()}
+async function clearName(){await api('/api/name',{name:''});document.getElementById('name').value='';document.getElementById('msg').textContent='Trial name cleared.';load()}
+async function setTrial(){await api('/api/trial',{trial:parseInt(document.getElementById('num').value||'1')});load()}
+async function saveNames(){let v=document.getElementById('names').value.split('\n').map(x=>x.trim()).filter(Boolean);await api('/api/names',{trial_names:v});document.getElementById('msg').textContent='Trial-name dictionary saved.'}
+setInterval(load,1500);load();
+</script></body></html>

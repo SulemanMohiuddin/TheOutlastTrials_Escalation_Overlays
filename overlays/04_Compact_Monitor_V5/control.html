@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murkoff Terminal Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:26px;background:#0b100d;color:#dce5d4;font:15px Arial,sans-serif}
+main{max-width:680px;margin:auto;padding:25px;border:1px solid #53604f;border-radius:12px;background:linear-gradient(145deg,#1c271f,#101713);box-shadow:0 15px 45px #0008}
+h1{margin:0 0 8px;color:#c6d3b5;font:700 23px 'Courier New',monospace;letter-spacing:2px}
+p{color:#9da994;line-height:1.5}.muted{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.tile{padding:14px;border:1px solid #465342;background:#0e1712;border-radius:8px}
+.label{display:block;margin-bottom:8px;color:#aebda1;font:700 12px 'Courier New',monospace;letter-spacing:1px}
+.value{font:700 34px 'Courier New',monospace;color:#e8f0d1}
+input{width:100%;padding:12px;border:1px solid #64735b;border-radius:5px;background:#080e0b;color:#eff4e6;font:16px Arial}
+button{padding:10px 14px;margin:8px 7px 0 0;border:1px solid #66775b;border-radius:5px;background:#293a2a;color:#e6eedc;font-weight:700;cursor:pointer}
+button:hover{background:#3a5038}.danger{background:#572a25;border-color:#8d5142}
+.row{margin:17px 0}.hint{font-size:12px;color:#8e9b85}kbd{padding:3px 7px;border:1px solid #53614d;border-radius:4px;background:#1a241b;color:#dce6d0}
+#message{min-height:20px;color:#c4d4af}
+a{color:#c5d5b5}
+</style></head><body><main>
+<h1>MURKOFF // TERMINAL CONTROL</h1>
+<p>Manual control panel for the Outlast Trials OBS terminal overlay.</p>
+<div class="grid">
+ <div class="tile"><span class="label">CURRENT RUN</span><div class="value" id="trial">1</div></div>
+ <div class="tile"><span class="label">OVERLAY STATUS</span><div class="value" style="font-size:21px" id="visibility">VISIBLE</div></div>
+</div>
+<div class="row"><label class="label" for="name">CURRENT TRIAL NAME</label>
+ <input id="name" maxlength="100" placeholder="Enter trial name manually">
+ <button onclick="setName()">Update trial name</button><button onclick="clearName()">Clear name</button>
+</div>
+<div class="row"><label class="label" for="num">SET TRIAL NUMBER</label>
+ <input id="num" type="number" min="1" max="9999" value="1">
+ <button onclick="setTrial()">Set number</button>
+</div>
+<div class="row">
+ <button onclick="act('next')">+1 NEXT TRIAL</button>
+ <button onclick="act('previous')">−1 PREVIOUS TRIAL</button>
+ <button class="danger" onclick="act('reset')">RESET TO 1</button>
+ <button onclick="act('toggle')">HIDE / SHOW OVERLAY</button>
+</div>
+<p id="message"></p>
+<hr style="border:0;border-top:1px solid #3d4b3a;margin:22px 0">
+<p><b>GLOBAL HOTKEYS</b></p>
+<p><kbd>F8</kbd> Next trial &nbsp; <kbd>F9</kbd> Previous trial &nbsp; <kbd>F10</kbd> Reset &nbsp; <kbd>F11</kbd> Hide / show</p>
+<p class="hint">OCR is completely removed. Trial names are entered manually here. Keep the counter window running while OBS is open.</p>
+<p class="hint">OBS Browser Source URL: <code>http://127.0.0.1:8765/</code></p>
+</main>
+<script>
+async function api(path,data){
+ const r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined,cache:'no-store'});
+ return r.json();
+}
+async function load(){
+ const s=await api('/api/state');
+ document.getElementById('trial').textContent=String(s.trial);
+ document.getElementById('visibility').textContent=s.visible?'VISIBLE':'HIDDEN';
+}
+async function act(action){await api('/api/action',{action});await load();}
+async function setName(){
+ const name=document.getElementById('name').value.trim();
+ await api('/api/name',{name});document.getElementById('message').textContent='Trial name updated.';await load();
+}
+async function clearName(){
+ document.getElementById('name').value='';
+ await api('/api/name',{name:''});document.getElementById('message').textContent='Trial name cleared.';await load();
+}
+async function setTrial(){
+ const trial=parseInt(document.getElementById('num').value||'1',10);
+ await api('/api/trial',{trial});document.getElementById('message').textContent='Trial number updated.';await load();
+}
+setInterval(load,1000);load();
+</script></body></html>

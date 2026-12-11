@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24">
+  <defs>
+    <linearGradient id="beam" x1="0" x2="1">
+      <stop offset="0" stop-color="#d23b30" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff5a4a" stop-opacity="1"/>
+      <stop offset="1" stop-color="#d23b30" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="11" width="1200" height="2" fill="#3a1715"/>
+  <rect x="0" y="10" width="240" height="4" fill="url(#beam)">
+    <animate attributeName="x" from="-240" to="1200" dur="3.2s" repeatCount="indefinite"/>
+  </rect>
+  <g fill="#7a2420">
+    <rect x="0" y="6" width="10" height="12"/><rect x="1190" y="6" width="10" height="12"/>
+    <rect x="595" y="4" width="10" height="16" transform="rotate(45 600 12)"/>
+  </g>
+</svg>

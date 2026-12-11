@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2a1110"/>
+      <stop offset="0.55" stop-color="#120a0a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.035"/>
+    </pattern>
+    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c0392b" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c0392b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c0392b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <style>
+      .mono{font-family:'Courier New',Consolas,monospace}
+      .title{font-weight:700;letter-spacing:10px;fill:#e8dcc4}
+      .flicker{animation:flick 5s infinite}
+      .ghostR{fill:#d23b30;opacity:.55;animation:gR 3.2s infinite steps(1)}
+      .ghostC{fill:#5fd3c8;opacity:.35;animation:gC 3.2s infinite steps(1)}
+      .rec{animation:blink 1.2s infinite}
+      .sweep{animation:sw 4s linear infinite}
+      .type{animation:type 7s steps(1) infinite}
+      .pupil{animation:look 6s ease-in-out infinite}
+      .eyelid{animation:blinkEye 6s infinite}
+      @keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%{opacity:.35}63%{opacity:.6}}
+      @keyframes gR{0%,86%,100%{transform:translate(0,0)}88%{transform:translate(-6px,1px)}91%{transform:translate(4px,-2px)}94%{transform:translate(-2px,0)}}
+      @keyframes gC{0%,86%,100%{transform:translate(0,0)}88%{transform:translate(6px,-1px)}91%{transform:translate(-4px,2px)}94%{transform:translate(2px,0)}}
+      @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+      @keyframes sw{0%{transform:translateY(-120px)}100%{transform:translateY(380px)}}
+      @keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-9px)}60%{transform:translateX(9px)}}
+      @keyframes blinkEye{0%,46%,52%,100%{transform:scaleY(0)}49%{transform:scaleY(1)}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="360" fill="url(#glow)"/>
+  <rect width="1200" height="360" fill="url(#scan)"/>
+  <rect class="sweep" x="0" y="0" width="1200" height="110" fill="url(#sweep)"/>
+
+  <!-- frame -->
+  <rect x="14" y="14" width="1172" height="332" fill="none" stroke="#7a2420" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="312" fill="none" stroke="#3a1715" stroke-width="1"/>
+  <path d="M14 60V14H60M1140 14H1186V60M14 300V346H60M1140 346H1186V300" fill="none" stroke="#e8dcc4" stroke-opacity=".7" stroke-width="3"/>
+
+  <!-- top bar -->
+  <text x="48" y="56" class="mono" font-size="14" fill="#b8a98f" letter-spacing="4">MURKOFF CORPORATION // SINYALA FACILITY</text>
+  <g class="rec"><circle cx="1050" cy="51" r="6" fill="#d23b30"/></g>
+  <text x="1064" y="56" class="mono" font-size="14" fill="#d23b30" letter-spacing="3">REC</text>
+  <line x1="48" y1="72" x2="1152" y2="72" stroke="#7a2420" stroke-opacity=".6"/>
+
+  <!-- watching eye -->
+  <g transform="translate(600 126)">
+    <ellipse rx="54" ry="24" fill="#0b0707" stroke="#d23b30" stroke-width="2"/>
+    <g class="pupil"><circle r="15" fill="#d23b30" filter="url(#soft)"/><circle r="7" fill="#1a0505"/></g>
+    <rect class="eyelid" x="-56" y="-26" width="112" height="52" fill="#120a0a" style="transform-origin:0 0"/>
+  </g>
+
+  <!-- title with chromatic glitch -->
+  <g class="mono title" font-size="50" text-anchor="middle">
+    <text class="ghostR" x="600" y="222">ESCALATION OVERLAYS</text>
+    <text class="ghostC" x="600" y="222">ESCALATION OVERLAYS</text>
+    <text class="flicker" x="600" y="222">ESCALATION OVERLAYS</text>
+  </g>
+  <text x="600" y="258" class="mono" font-size="16" fill="#d23b30" text-anchor="middle" letter-spacing="7">THE OUTLAST TRIALS · TWITCH / OBS TRIAL COUNTERS</text>
+
+  <!-- rotating messages -->
+  <g class="mono" font-size="18" fill="#e8dcc4" text-anchor="middle" letter-spacing="3">
+    <text x="600" y="306" opacity="0"><animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0" dur="10s" repeatCount="indefinite" calcMode="discrete"/>&gt; HELLO, REAGENT. WELCOME BACK._</text>
+    <text x="600" y="306" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;0;0;0;0" dur="10s" repeatCount="indefinite" calcMode="discrete"/>&gt; YOUR PROGRESS IS BEING MONITORED._</text>
+    <text x="600" y="306" opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;1;0;0;0;0" dur="10s" repeatCount="indefinite" calcMode="discrete"/>&gt; PROGRESSION IS MANDATORY._</text>
+    <text x="600" y="306" opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;1;1;0;0" dur="10s" repeatCount="indefinite" calcMode="discrete"/>&gt; THE PROGRAM THANKS YOU FOR YOUR COOPERATION._</text>
+    <text x="600" y="306" opacity="0" fill="#d23b30"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;1" dur="10s" repeatCount="indefinite" calcMode="discrete"/>&gt; YOU WILL BE REBORN._</text>
+  </g>
+</svg>
